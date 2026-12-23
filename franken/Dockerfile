@@ -13,7 +13,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 RUN set -eux; \
 	install-php-extensions \
-		redis \
+		redis-6.4.0 \
         amqp \
         mongodb \
         pdo_pgsql \
