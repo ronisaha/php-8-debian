@@ -1,4 +1,4 @@
-ARG PHP_VERSION=8.4.28
+ARG PHP_VERSION=8.4.29
 
 FROM dunglas/frankenphp:1-builder-php${PHP_VERSION}-bookworm AS builder
 

@@ -1,4 +1,4 @@
-ARG PHP_VERSION=8.4.28
+ARG PHP_VERSION=8.4.29
 FROM php:${PHP_VERSION}-apache-bookworm
 
 LABEL org.opencontainers.image.authors="Roni Kumar Saha <roni.csed@gmail.com>"
