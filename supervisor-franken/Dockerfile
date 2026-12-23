@@ -37,6 +37,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 # PHP 8.6 yet, so build them from pinned upstream sources.
 # TODO: switch back to plain extension names once 8.6-compatible releases are out.
 RUN set -eux; \
+	# pear.php.net serves an empty install-pear-nozlib.phar, so install PEAR from its GitHub mirror
+	curl -fsSL https://github.com/pear/pearweb_phars/raw/master/install-pear-nozlib.phar -o /tmp/install-pear.phar; php -n -dshort_open_tag=0 -dopen_basedir= -derror_reporting=1803 -dmemory_limit=-1 /tmp/install-pear.phar -d "$(php-config --prefix)/lib/php" -b "$(php-config --prefix)/bin"; rm -f /tmp/install-pear.phar; \
 	install-php-extensions \
         mongodb \
         pdo_pgsql \

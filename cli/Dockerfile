@@ -34,6 +34,8 @@ RUN set -eux; \
 	curl -L https://github.com/mlocati/docker-php-extension-installer/releases/latest/download/install-php-extensions > /usr/local/bin/install-php-extensions \
   ; \
   chmod +x /usr/local/bin/install-php-extensions ; \
+  # pear.php.net serves an empty install-pear-nozlib.phar, so install PEAR from its GitHub mirror
+  curl -fsSL https://github.com/pear/pearweb_phars/raw/master/install-pear-nozlib.phar -o /tmp/install-pear.phar; php -n -dshort_open_tag=0 -dopen_basedir= -derror_reporting=1803 -dmemory_limit=-1 /tmp/install-pear.phar -d "$(php-config --prefix)/lib/php" -b "$(php-config --prefix)/bin"; rm -f /tmp/install-pear.phar; \
   install-php-extensions mongodb; \
   # PHP 8.6 ships without PECL and the latest PECL releases of these extensions
   # do not compile on 8.6 yet, so build them from pinned upstream sources.
